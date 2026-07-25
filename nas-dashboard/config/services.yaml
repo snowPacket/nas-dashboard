@@ -1,0 +1,38 @@
+---
+- Services:
+    - Media Worker:
+        icon: mdi-server
+        href: http://100.109.238.89:8080
+        description: HEALTHY · 20TB 媒体库
+        siteMonitor: http://100.109.238.89:8080/health
+        server: my-docker
+        container: media-worker
+
+    - Uptime Kuma:
+        icon: uptime-kuma
+        href: http://100.109.238.89:3001
+        description: 服务可用性监控
+        widget:
+            type: uptimekuma
+            url: http://100.109.238.89:3001
+            slug: nas
+        server: my-docker
+        container: uptime-kuma
+
+    - Speedtest Tracker:
+        icon: speedtest-tracker
+        href: http://100.109.238.89:3003
+        description: 公网测速历史
+        widget:
+            type: speedtest
+            url: http://100.109.238.89:3003
+        server: my-docker
+        container: speedtest-tracker
+
+    - LibreSpeed:
+        icon: librespeed
+        href: http://100.109.238.89:3002
+        description: 内网测速
+        siteMonitor: http://100.109.238.89:3002
+        server: my-docker
+        container: librespeed

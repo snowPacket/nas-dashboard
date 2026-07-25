@@ -1,0 +1,12 @@
+---
+title: Codex NAS
+description: NAS 运维仪表盘
+theme: dark
+color: slate
+layout:
+  Widgets:
+    style: row
+    columns: 1
+  Services:
+    style: row
+    columns: 4

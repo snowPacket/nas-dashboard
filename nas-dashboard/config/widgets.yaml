@@ -1,0 +1,9 @@
+---
+- glances:
+    url: http://100.109.238.89:61208
+    version: 4
+    cpu: true
+    memory: true
+    disk: /
+    uptime: true
+    cputemp: true

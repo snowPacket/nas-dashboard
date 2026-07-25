@@ -1,0 +1,6 @@
+# Ignore everything by default
+/*
+# Except these checkpoint paths
+!/nas-dashboard/
+!/docs/
+!/.gitignore
