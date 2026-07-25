@@ -78,6 +78,24 @@ def _get_librespeed_latest():
 # Uptime Kuma SQLite helpers
 # ---------------------------------------------------------------------------
 
+def _get_heartbeats(conn: sqlite3.Connection, monitor_id: int, hours: int = 1) -> list[dict]:
+    """Return heartbeat timeline for a monitor (last N hours, ordered by time ASC)."""
+    rows = conn.execute(
+        "SELECT status, time, ping FROM heartbeat "
+        "WHERE monitor_id=? AND time > datetime('now', ?) "
+        "ORDER BY time ASC",
+        (monitor_id, f"-{hours} hours"),
+    ).fetchall()
+    return [
+        {
+            "time": r["time"],
+            "status": "up" if r["status"] == 1 else "down",
+            "ping": round(r["ping"], 1) if r["ping"] is not None else None,
+        }
+        for r in rows
+    ]
+
+
 def _get_uptime_monitors() -> list[dict]:
     """Return all active monitors with latest status and 24h uptime %."""
     if not os.path.exists(KUMA_DB):
@@ -133,6 +151,7 @@ def _get_uptime_monitors() -> list[dict]:
             "latest_ping_ms": latest_ping,
             "latest_check": latest_time,
             "total_checks_24h": total,
+            "heartbeats": _get_heartbeats(conn, mid),
         })
 
     conn.close()

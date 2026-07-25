@@ -1,51 +1,60 @@
 /* ==========================================================================
-   NAS Dashboard — custom.css  v0.3
-   Three-column card layout: left(icon+name) | center(summary) | right(details)
+   NAS Dashboard — custom.css  v0.5
+   Row layout: each service is a full-width horizontal panel (left 35% | right 65%)
+   Dark background, subtle borders, no shadows, no animations.
    ========================================================================== */
 
-/* ── 4-column card grid ── */
-/* Override Homepage service group to force 4 equal columns */
-div[class*="servicesContainer"] > div,
-div[class*="ServiceGroup"] > div,
-.service-group-container > div,
-div[class*="serviceGroup"] > div {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 12px !important;
+/* ── Row layout: override Homepage grid to single column ── */
+/* Homepage uses Tailwind grid classes (grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4)
+   on the service group container. Force single-column flex everywhere. */
+[class*="servicesContainer"] > *,
+[class*="ServiceGroup"] > *,
+[class*="serviceGroup"] > *,
+[class*="grid-cols"],
+div.grid:has(li[class*="service"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  grid-template-columns: none !important;
+  gap: 10px !important;
 }
 
-/* ── Card <li> base — strip default Homepage styles ── */
+/* ── Card <li> — full width row ── */
 li[class*="service"],
 div[class*="serviceCard"],
 .service-card {
-  box-shadow: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  width: 100% !important;
+  max-width: none !important;
+  flex: none !important;
+  /* visual */
+  background: rgba(15, 23, 42, 0.85) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
   border-radius: 8px !important;
+  box-shadow: none !important;
+  /* sizing */
+  min-height: 160px !important;
+  height: auto !important;
   padding: 0 !important;
-  min-height: 180px !important;
-  height: 100% !important;
   overflow: hidden !important;
   transition: border-color 0.2s ease !important;
-  background: transparent !important;
 }
 
 li[class*="service"]:hover,
 div[class*="serviceCard"]:hover {
-  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-/* ── Card inner <a> — three-column grid ── */
+/* ── Card inner <a> — two-column flex ── */
 .nas-card {
   position: relative;
-  display: grid;
-  grid-template-columns: 130px 1fr 150px;
-  gap: 12px;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
   padding: 14px 16px;
-  height: 100%;
-  min-height: 180px;
+  min-height: 160px;
   text-decoration: none;
   color: inherit;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .nas-card:hover {
@@ -53,160 +62,235 @@ div[class*="serviceCard"]:hover {
   color: inherit;
 }
 
-/* ── LEFT column: icon + name + description ── */
+/* ── LEFT column: icon + name + subtitle + status badge (35%) ── */
 .nas-card-left {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  min-width: 0;
+  justify-content: center;
+  gap: 5px;
+  width: 35%;
+  min-width: 160px;
+  flex-shrink: 0;
+  padding-right: 16px;
 }
 
 .nas-card-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .nas-card-icon img {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .nas-card-name {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
   color: #e2e8f0;
   line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .nas-card-desc {
-  font-size: 11px;
-  color: #94a3b8;
+  font-size: 14px;
+  color: #64748b;
   line-height: 1.4;
 }
 
-/* ── CENTER column: summary ── */
-.nas-card-center {
+/* ── RIGHT column: data display (65%) ── */
+.nas-card-right {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  min-width: 0;
-}
-
-/* ── RIGHT column: detail data ── */
-.nas-card-right {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
+  flex: 1;
   min-width: 0;
 }
 
 /* ── Status badge ── */
 .nas-badge {
   display: inline-block;
-  padding: 1px 7px;
+  padding: 2px 8px;
   border-radius: 9px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.3px;
   text-transform: uppercase;
+  align-self: flex-start;
 }
 
 .nas-badge-green {
-  background: rgba(34, 197, 94, 0.12);
+  background: rgba(34, 197, 94, 0.15);
   color: #22c55e;
 }
 
 .nas-badge-red {
-  background: rgba(239, 68, 68, 0.12);
+  background: rgba(239, 68, 68, 0.15);
   color: #ef4444;
 }
 
-/* ── Summary status text (Uptime Kuma center) ── */
-.nas-summary {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #94a3b8;
+/* ═══════════════════════════════════════════════════════
+   Uptime Kuma — heartbeat timeline
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Summary row (top of right column) ── */
+.uk-summary {
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
 }
 
-.nas-summary-ok {
+.uk-summary-ok {
   color: #22c55e;
-  font-weight: 500;
 }
 
-.nas-summary-err {
+.uk-summary-err {
   color: #ef4444;
-  font-weight: 500;
 }
 
-/* ── Timestamp line (Speedtest / LibreSpeed center) ── */
-.nas-time {
-  font-size: 11px;
+.uk-summary-sub {
   color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+/* ── Monitor items wrapper ── */
+.uk-monitors-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ── Each monitor: name + timeline on same row ── */
+.uk-monitor-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.uk-monitor-name {
+  width: 140px;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Heartbeat timeline: row of thin bars (flexes to fill remaining space) ── */
+.uk-hb-timeline {
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  flex: 1;
+  height: 10px;
+}
+
+/* ── Individual heartbeat bar ── */
+.uk-hb-bar {
+  flex: 1;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  cursor: pointer;
+  position: relative;
+}
+
+.uk-hb-bar.up {
+  background: #22c55e;
+}
+
+.uk-hb-bar.down {
+  background: #ef4444;
+}
+
+/* ── Hover: highlight bar ── */
+.uk-hb-bar:hover {
+  opacity: 0.7;
+  outline: 1px solid rgba(255,255,255,0.4);
+  z-index: 2;
+}
+
+/* ── Tooltip on hover ── */
+.uk-hb-bar:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: pre;
+  background: rgba(15, 23, 42, 0.95);
+  color: #e2e8f0;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* ── Timeline labels: "1h" ... "现在" (single row, aligned to timeline area) ── */
+.uk-hb-labels {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 148px; /* align with timeline (name width + gap) */
+  font-size: 10px;
+  color: #475569;
+  margin-top: 1px;
 }
 
 /* ── Storage pool rows (Media Worker right) ── */
 .nas-pool-row {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   padding: 4px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.nas-pool-row:last-child {
-  border-bottom: none;
+.nas-pool-row + .nas-pool-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 2px;
+  padding-top: 5px;
 }
 
 .nas-pool-name {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: #cbd5e1;
 }
 
-.nas-pool-bar-wrap {
-  /* container for bar + label */
-}
-
 .nas-pool-bar {
-  height: 3px;
-  border-radius: 2px;
+  height: 5px;
+  border-radius: 3px;
   background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  margin-bottom: 2px;
 }
 
 .nas-pool-bar-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: 3px;
   transition: width 0.3s ease;
 }
 
-.nas-pool-bar-fill.ok {
-  background: #22c55e;
-}
-
-.nas-pool-bar-fill.warn {
-  background: #eab308;
-}
-
-.nas-pool-bar-fill.err {
-  background: #ef4444;
-}
+.nas-pool-bar-fill.ok   { background: #22c55e; }
+.nas-pool-bar-fill.warn { background: #eab308; }
+.nas-pool-bar-fill.err  { background: #ef4444; }
 
 .nas-pool-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 10px;
+  font-size: 12px;
   color: #64748b;
 }
 
@@ -215,80 +299,51 @@ div[class*="serviceCard"]:hover {
   font-weight: 500;
 }
 
-/* ── Monitor list (Uptime Kuma right) ── */
-.nas-monitor-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1px 0;
-  font-size: 11px;
-}
-
-.nas-monitor-name {
-  color: #cbd5e1;
-  flex: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-right: 6px;
-}
-
-.nas-monitor-meta {
-  font-size: 10px;
-  flex-shrink: 0;
+/* ── Timestamp line (Speedtest / LibreSpeed) ── */
+.nas-time {
+  font-size: 13px;
   color: #64748b;
+  line-height: 1.4;
 }
 
-.nas-monitor-meta .up {
-  color: #22c55e;
-  font-weight: 600;
-}
-
-.nas-monitor-meta .down {
-  color: #ef4444;
-  font-weight: 600;
-}
-
-/* ── Speedtest / LibreSpeed value rows (right column) ── */
-.nas-speed-row {
+/* ── Speedtest / LibreSpeed: horizontal 3-value layout ── */
+.nas-speed-grid {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 3px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  flex-direction: row;
+  gap: 24px;
 }
 
-.nas-speed-row:last-child {
-  border-bottom: none;
+.nas-speed-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .nas-speed-label {
-  color: #94a3b8;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
+  color: #64748b;
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
 }
 
 .nas-speed-value {
   color: #e2e8f0;
-  font-size: 12px;
+  font-size: 22px;
   font-weight: 600;
+  line-height: 1.15;
 }
 
 .nas-speed-unit {
   color: #64748b;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
 }
 
 /* ── No-data placeholder ── */
 .nas-empty {
-  font-size: 11px;
-  color: #64748b;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
+  font-size: 12px;
+  color: #475569;
 }
 
 /* ── Strip internal Homepage elements we don't need ── */
@@ -298,22 +353,29 @@ li[class*="service"] [class*="status-indicator"] {
   display: none !important;
 }
 
-/* ── Remove default link styles from existing <a> inside card ── */
+/* Remove default link styles */
 li[class*="service"] a {
   color: inherit !important;
   text-decoration: none !important;
 }
 
-/* ── Responsive: 2 columns on narrow screens ── */
-@media (max-width: 900px) {
-  div[class*="servicesContainer"] > div,
-  div[class*="ServiceGroup"] > div,
-  .service-group-container > div,
-  div[class*="serviceGroup"] > div {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
+/* ── Responsive: stack on narrow screens ── */
+@media (max-width: 768px) {
   .nas-card {
-    grid-template-columns: 110px 1fr 130px;
+    flex-direction: column;
+    padding: 14px;
+  }
+  .nas-card-left {
+    width: 100%;
+    min-width: 0;
+    padding-right: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nas-card-right {
+    width: 100%;
+  }
+  .nas-speed-grid {
+    gap: 16px;
   }
 }
