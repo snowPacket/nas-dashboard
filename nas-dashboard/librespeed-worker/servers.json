@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "name": "NAS Local",
+    "server": "http://100.109.238.89:3002/",
+    "dlURL": "backend/garbage.php",
+    "ulURL": "backend/empty.php",
+    "pingURL": "backend/empty.php",
+    "getIpURL": "backend/getIP.php"
+  }
+]
