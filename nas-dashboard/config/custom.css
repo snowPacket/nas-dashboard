@@ -1,0 +1,319 @@
+/* ==========================================================================
+   NAS Dashboard — custom.css  v0.3
+   Three-column card layout: left(icon+name) | center(summary) | right(details)
+   ========================================================================== */
+
+/* ── 4-column card grid ── */
+/* Override Homepage service group to force 4 equal columns */
+div[class*="servicesContainer"] > div,
+div[class*="ServiceGroup"] > div,
+.service-group-container > div,
+div[class*="serviceGroup"] > div {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 12px !important;
+}
+
+/* ── Card <li> base — strip default Homepage styles ── */
+li[class*="service"],
+div[class*="serviceCard"],
+.service-card {
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  min-height: 180px !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  transition: border-color 0.2s ease !important;
+  background: transparent !important;
+}
+
+li[class*="service"]:hover,
+div[class*="serviceCard"]:hover {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* ── Card inner <a> — three-column grid ── */
+.nas-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 130px 1fr 150px;
+  gap: 12px;
+  padding: 14px 16px;
+  height: 100%;
+  min-height: 180px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nas-card:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ── LEFT column: icon + name + description ── */
+.nas-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.nas-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.nas-card-icon img {
+  width: 22px;
+  height: 22px;
+}
+
+.nas-card-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nas-card-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+/* ── CENTER column: summary ── */
+.nas-card-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* ── RIGHT column: detail data ── */
+.nas-card-right {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+/* ── Status badge ── */
+.nas-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.nas-badge-green {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.nas-badge-red {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+/* ── Summary status text (Uptime Kuma center) ── */
+.nas-summary {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.nas-summary-ok {
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.nas-summary-err {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* ── Timestamp line (Speedtest / LibreSpeed center) ── */
+.nas-time {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* ── Storage pool rows (Media Worker right) ── */
+.nas-pool-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nas-pool-row:last-child {
+  border-bottom: none;
+}
+
+.nas-pool-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.nas-pool-bar-wrap {
+  /* container for bar + label */
+}
+
+.nas-pool-bar {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.nas-pool-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.nas-pool-bar-fill.ok {
+  background: #22c55e;
+}
+
+.nas-pool-bar-fill.warn {
+  background: #eab308;
+}
+
+.nas-pool-bar-fill.err {
+  background: #ef4444;
+}
+
+.nas-pool-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #64748b;
+}
+
+.nas-pool-meta span:last-child {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* ── Monitor list (Uptime Kuma right) ── */
+.nas-monitor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 0;
+  font-size: 11px;
+}
+
+.nas-monitor-name {
+  color: #cbd5e1;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 6px;
+}
+
+.nas-monitor-meta {
+  font-size: 10px;
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+.nas-monitor-meta .up {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.nas-monitor-meta .down {
+  color: #ef4444;
+  font-weight: 600;
+}
+
+/* ── Speedtest / LibreSpeed value rows (right column) ── */
+.nas-speed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 3px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.nas-speed-row:last-child {
+  border-bottom: none;
+}
+
+.nas-speed-label {
+  color: #94a3b8;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.nas-speed-value {
+  color: #e2e8f0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nas-speed-unit {
+  color: #64748b;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+/* ── No-data placeholder ── */
+.nas-empty {
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* ── Strip internal Homepage elements we don't need ── */
+li[class*="service"] button[class*="containerStats"],
+li[class*="service"] [class*="ping-indicator"],
+li[class*="service"] [class*="status-indicator"] {
+  display: none !important;
+}
+
+/* ── Remove default link styles from existing <a> inside card ── */
+li[class*="service"] a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+/* ── Responsive: 2 columns on narrow screens ── */
+@media (max-width: 900px) {
+  div[class*="servicesContainer"] > div,
+  div[class*="ServiceGroup"] > div,
+  .service-group-container > div,
+  div[class*="serviceGroup"] > div {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .nas-card {
+    grid-template-columns: 110px 1fr 130px;
+  }
+}

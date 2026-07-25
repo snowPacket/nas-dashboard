@@ -1,0 +1,37 @@
+# /volume1/docker/nas-api/docker-compose.yaml
+# NAS Data API — minimal data layer for Homepage Dashboard
+#
+# Provides:
+#   GET  /api/uptime              → Uptime Kuma monitors (reads kuma.db RO)
+#   GET  /api/librespeed/latest   → latest LibreSpeed result
+#   POST /api/librespeed/result   → save new result
+#
+# Deploy:
+#   ssh codex-nas-ts
+#   cd /volume1/docker/nas-api
+#   /usr/local/bin/docker-compose up -d --build
+
+services:
+  nas-api:
+    build: .
+    image: nas-api:latest
+    container_name: nas-api
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - PORT=3005
+      - KUMA_DB_PATH=/data/kuma.db
+      - NASAPI_DB_PATH=/data/nasapi.db
+    ports:
+      - "3005:3005"
+    volumes:
+      # Uptime Kuma database (read-only access)
+      - /volume1/docker/network-monitor/uptime-kuma/data/kuma.db:/data/kuma.db:ro
+      # Local storage for LibreSpeed results
+      - /volume1/docker/nas-api/data:/data
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: 3
